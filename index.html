@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vintage Elegance | Timeless Luxury</title>
+    
+    <!-- Google Fonts: Playfair Display (Serif/Luxury) & Lato (Clean/Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-green: #1a2e26;       /* Deep Vintage Green */
+            --secondary-green: #243b33;     /* Dark Teal Green */
+            --accent-gold: #d4af37;         /* Soft Champagne Gold */
+            --text-cream: #f5f5dc;          /* Cream / Soft White */
+            --text-dark: #1a1a1a;           /* Dark text for white cards */
+            --card-white: #ffffff;          /* Pure White */
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Lato', sans-serif;
+            --container-width: 1250px;
+            --transition-speed: 0.4s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--primary-green);
+            color: var(--text-cream);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-speed) ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        /* Typography Styling */
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 400;
+        }
+
+        .gold-text {
+            color: var(--accent-gold);
+        }
+
+        /* Buttons */
+        .btn-gold {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            transition: all var(--transition-speed) ease;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-green);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 0;
+            transition: background-color var(--transition-speed) ease, padding 0.3s ease;
+        }
+
+        nav.scrolled {
+            background-color: rgba(26, 46, 38, 0.95); /* Semi-transparent Green */
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            color: var(--text-cream);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links li a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-cream);
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-split {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-text {
+            width: 45%;
+            padding: 0 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: var(--primary-green);
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 0.5s;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: slideUp 1s ease forwards 0.7s;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            max-width: 400px;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 0.9s;
+        }
+
+        .hero-cta-wrapper {
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 1.1s;
+        }
+
+        .hero-image {
+            width: 55%;
+            background-image: url('https://images.unsplash.com/photo-1566174053879-31528523f8ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); /* Luxury Dress Placeholder */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(26, 46, 38, 0.3); /* Green overlay */
+        }
+
+        /* --- THUMBNAILS --- */
+        #thumbnails {
+            background-color: var(--secondary-green);
+            padding: 60px 0;
+        }
+
+        .thumb-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .thumb-card {
+            flex: 1;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .thumb-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            filter: sepia(20%) contrast(90%);
+        }
+
+        .thumb-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .thumb-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: var(--text-cream);
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- ABOUT SECTION --- */
+        #about {
+            background-color: var(--primary-green);
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: var(--text-cream);
+        }
+
+        .section-header span {
+            display: block;
+            font-size: 1rem;
+            font-family: var(--font-sans);
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            font-weight: 300;
+            color: rgba(245, 245, 220, 0.8);
+            margin-bottom: 40px;
+        }
+
+        /* --- CATEGORIES SECTION --- */
+        #categories {
+            background-color: var(--secondary-green);
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .cat-card {
+            background-color: var(--card-white);
+            color: var(--text-dark);
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .cat-image {
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .cat-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .cat-card:hover .cat-image img {
+            transform: scale(1.05);
+        }
+
+        .cat-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .cat-title {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: #1a1a1a;
+        }
+
+        .cat-link {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+        }
+
+        /* --- VISIT & CONTACT --- */
+        #contact {
+            background-color: var(--primary-green);
+            display: flex;
+            height: 500px; /* Fixed height for elegance */
+        }
+
+        .contact-info {
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: calc((100% - 1250px) / 2 + 40px); /* Align with container */
+            padding-right: 50px;
+        }
+
+        .contact-details {
+            margin-top: 30px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        .icon-gold {
+            color: var(--accent-gold);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .map-wrapper {
+            width: 50%;
+            height: 100%;
+            filter: grayscale(100%) invert(0%) contrast(100%); /* Elegant B&W Map style */
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #12211b; /* Even darker green */
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+        }
+
+        .footer-info {
+            font-size: 0.9rem;
+            color: rgba(245, 245, 220, 0.6);
+            margin-bottom: 30px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .social-icons a {
+            display: block;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-green);
+        }
+
+        .copyright {
+            font-size: 0.75rem;
+            color: rgba(245, 245, 220, 0.4);
+            margin-top: 20px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scroll Animation Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+        <div class="container nav-inner">
+            <div class="logo">Vintage Elegance</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#categories">Collection</a></li>
+                <li><a href="#contact">Visit</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero">
+        <div class="hero-split">
+            <div class="hero-text">
+                <span class="hero-subtitle">Dallas, Texas</span>
+                <h1 class="hero-title">Vintage<br>Elegance</h1>
+                <p class="hero-desc">Discover timeless style where romantic nostalgia meets modern confidence. Curated luxury for the refined soul.</p>
+                <div class="hero-cta-wrapper">
+                    <button class="btn-gold" onclick="document.getElementById('categories').scrollIntoView();">Explore Collection</button>
+                </div>
+            </div>
+            <div class="hero-image"></div>
+        </div>
+    </section>
+
+    <!-- THUMBNAIL PREVIEW -->
+    <section id="thumbnails">
+        <div class="container">
+            <div class="thumb-grid">
+                <div class="thumb-card reveal">
+                    <img src="Bag.jpg" alt="Jewelry">
+                    <div class="thumb-overlay">Heirloom Jewelry</div>
+                </div>
+                <div class="thumb-card reveal">
+                    <img src="https://images.unsplash.com/photo-1537832816519-689ad163238b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Accessories">
+                    <div class="thumb-overlay">Silk Scarves</div>
+                </div>
+                <div class="thumb-card reveal">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Shoes">
+                    <div class="thumb-overlay">Classic Footwear</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-padding">
+        <div class="container about-content reveal">
+            <h2 class="section-header">
+                <span>Our Philosophy</span>
+                Timeless Fashion & Craftsmanship
+            </h2>
+            <p class="about-text">
+                At Vintage Elegance, we believe that true style never fades. Nestled in the heart of Dallas, our boutique offers a curated selection of high-end vintage pieces that tell a story. From the roar of the twenties to the chic silhouettes of the seventies, every item is chosen for its impeccable quality, romantic allure, and enduring beauty.
+            </p>
+            <p class="about-text">
+                We invite you to step away from the fast-fashion noise and immerse yourself in a world of refined textures, deep emerald hues, and champagne accents.
+            </p>
+            <img src="Sui.jpg" alt="Signature" style="opacity: 0.7; height: 150px; margin-top: 20px;">
+        </div>
+    </section>
+
+    <!-- CATEGORIES SECTION -->
+    <section id="categories" class="section-padding">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 class="section-header"><span>Curated Collection</span>Shop by Category</h2>
+            </div>
+            
+            <div class="category-grid">
+                <!-- Card 1 -->
+                <div class="cat-card reveal">
+                    <div class="cat-image">
+                        <img src="https://images.unsplash.com/photo-1596783074918-c84cb06531ca?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Dresses">
+                    </div>
+                    <div class="cat-info">
+                        <h3 class="cat-title">Dresses & Gowns</h3>
+                        <span class="cat-link">View Collection</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="cat-card reveal">
+                    <div class="cat-image">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Jewelry">
+                    </div>
+                    <div class="cat-info">
+                        <h3 class="cat-title">Jewelry & Gems</h3>
+                        <span class="cat-link">View Collection</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="cat-card reveal">
+                    <div class="cat-image">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Handbags">
+                    </div>
+                    <div class="cat-info">
+                        <h3 class="cat-title">Handbags & Shoes</h3>
+                        <span class="cat-link">View Collection</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="cat-card reveal">
+                    <div class="cat-image">
+                        <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Decor">
+                    </div>
+                    <div class="cat-info">
+                        <h3 class="cat-title">Home & Antiques</h3>
+                        <span class="cat-link">View Collection</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & VISIT SECTION -->
+    <section id="contact">
+        <div class="contact-info reveal">
+            <h2 class="section-header" style="text-align: left;">
+                <span>Visit Us</span>
+                The Boutique
+            </h2>
+            <p class="about-text" style="text-align: left; margin-bottom: 20px;">
+                Experience the collection in person. Private appointments available upon request.
+            </p>
+            
+            <div class="contact-details">
+                <div class="detail-item">
+                    <span class="icon-gold">📍</span>
+                    <span>211 N Ervay St, Dallas, TX 75201</span>
+                </div>
+                <div class="detail-item">
+                    <span class="icon-gold">📞</span>
+                    <span>+1 214-892-5452</span>
+                </div>
+            </div>
+
+            <a href="tel:+12148925452" class="btn-gold" style="margin-top: 20px; text-align: center;">Call Now</a>
+        </div>
+        <div class="map-wrapper">
+            <!-- Embedded Google Map -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3354.758369366304!2d-96.7995390848658!3d32.780139980970265!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864e991f8d4f40d7%3A0x70c0c6c0c0c0c0c0!2s211%20N%20Ervay%20St%2C%20Dallas%2C%20TX%2075201%2C%20USA!5e0!3m2!1sen!2sus!4v1634567890123!5m2!1sen!2sus" width="600" height="450" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">VINTAGE ELEGANCE</div>
+            
+            <div class="social-icons">
+                <a href="#">Fb</a>
+                <a href="#">Ig</a>
+                <a href="#">Pt</a>
+            </div>
+
+            <div class="footer-info">
+                211 N Ervay St, Dallas, TX 75201 | +1 214-892-5452
+            </div>
+
+            <div class="copyright">
+                &copy; 2023 Vintage Elegance. All Rights Reserved. Designed for Luxury.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT FOR INTERACTIONS -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
